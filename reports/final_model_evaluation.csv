@@ -1,0 +1,3 @@
+Target,Model,Accuracy,Macro Precision,Macro Recall,Macro F1,Weighted F1,Priority Class,Priority Recall
+risk_class,Logistic Regression,0.955,0.9096487131589871,0.9246934294473445,0.9145173176123803,0.9563448784082534,High,0.875
+action_required,Logistic Regression,0.95,0.9503801520608244,0.9503801520608244,0.95,0.95,Yes,0.9313725490196079

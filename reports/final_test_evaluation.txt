@@ -1,0 +1,26 @@
+FINAL MODEL EVALUATION
+Model: Logistic Regression
+Testing Records: 200
+
+Accuracy: 0.9250
+Macro Precision: 0.9212
+Macro Recall: 0.9004
+Macro F1: 0.9085
+Weighted F1: 0.9253
+
+CLASSIFICATION REPORT
+              precision    recall  f1-score   support
+
+         Low       0.96      0.96      0.96       110
+      Medium       0.83      0.91      0.87        55
+        High       0.97      0.83      0.89        35
+
+    accuracy                           0.93       200
+   macro avg       0.92      0.90      0.91       200
+weighted avg       0.93      0.93      0.93       200
+
+CONFUSION MATRIX
+        Low  Medium  High
+Low     106       4     0
+Medium    4      50     1
+High      0       6    29

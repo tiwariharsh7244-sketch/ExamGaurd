@@ -1,0 +1,77 @@
+EXAMGUARD FINAL MODEL EVALUATION
+============================================================
+
+============================================================
+TARGET: risk_class
+MODEL: Logistic Regression
+Accuracy: 0.955
+Macro Precision: 0.9096
+Macro Recall: 0.9247
+Macro F1: 0.9145
+Weighted F1: 0.9563
+Priority Class: High
+Priority Recall: 0.875
+
+Classification Report:
+              precision    recall  f1-score   support
+
+         Low       0.99      0.97      0.98       149
+      Medium       0.78      0.93      0.85        27
+        High       0.95      0.88      0.91        24
+
+    accuracy                           0.95       200
+   macro avg       0.91      0.92      0.91       200
+weighted avg       0.96      0.95      0.96       200
+
+
+Confusion Matrix:
+        Low  Medium  High
+Low     145       4     0
+Medium    1      25     1
+High      0       3    21
+
+============================================================
+TARGET: action_required
+MODEL: Logistic Regression
+Accuracy: 0.95
+Macro Precision: 0.9504
+Macro Recall: 0.9504
+Macro F1: 0.95
+Weighted F1: 0.95
+Priority Class: Yes
+Priority Recall: 0.9314
+
+Classification Report:
+              precision    recall  f1-score   support
+
+          No       0.93      0.97      0.95        98
+         Yes       0.97      0.93      0.95       102
+
+    accuracy                           0.95       200
+   macro avg       0.95      0.95      0.95       200
+weighted avg       0.95      0.95      0.95       200
+
+
+Confusion Matrix:
+     No  Yes
+No   95    3
+Yes   7   95
+
+============================================================
+IMPORTANT EVALUATION LIMITATIONS
+============================================================
+
+1. The dataset used in this project is synthetic.
+
+2. Target labels are generated using illustrative security rules.
+
+3. These metrics measure how well models reproduce synthetic labels.
+
+4. They do not establish real-world examination paper leakage accuracy.
+
+5. The test set was previously used during model comparison and selection.
+Therefore, these are preliminary holdout results, not an untouched
+independent final evaluation.
+
+6. Action recommendations are advisory only.
+Final decisions must be made by authorized examination security personnel.

@@ -1,0 +1,193 @@
+EXAMGUARD MODEL CLASSIFICATION REPORTS
+
+TARGET: risk_class
+MODEL: Logistic Regression
+Accuracy: 0.9550
+Macro F1: 0.9145
+Priority Class Recall (High): 0.8750
+
+Classification Report:
+              precision    recall  f1-score   support
+
+         Low       0.99      0.97      0.98       149
+      Medium       0.78      0.93      0.85        27
+        High       0.95      0.88      0.91        24
+
+    accuracy                           0.95       200
+   macro avg       0.91      0.92      0.91       200
+weighted avg       0.96      0.95      0.96       200
+
+Confusion Matrix:
+        Low  Medium  High
+Low     145       4     0
+Medium    1      25     1
+High      0       3    21
+
+------------------------------------------------------------
+
+TARGET: risk_class
+MODEL: Decision Tree
+Accuracy: 0.9400
+Macro F1: 0.8762
+Priority Class Recall (High): 0.9583
+
+Classification Report:
+              precision    recall  f1-score   support
+
+         Low       0.97      0.99      0.98       149
+      Medium       0.86      0.67      0.75        27
+        High       0.85      0.96      0.90        24
+
+    accuracy                           0.94       200
+   macro avg       0.89      0.87      0.88       200
+weighted avg       0.94      0.94      0.94       200
+
+Confusion Matrix:
+        Low  Medium  High
+Low     147       2     0
+Medium    5      18     4
+High      0       1    23
+
+------------------------------------------------------------
+
+TARGET: risk_class
+MODEL: Random Forest
+Accuracy: 0.9050
+Macro F1: 0.7931
+Priority Class Recall (High): 0.8333
+
+Classification Report:
+              precision    recall  f1-score   support
+
+         Low       0.95      0.99      0.97       149
+      Medium       0.70      0.52      0.60        27
+        High       0.80      0.83      0.82        24
+
+    accuracy                           0.91       200
+   macro avg       0.82      0.78      0.79       200
+weighted avg       0.90      0.91      0.90       200
+
+Confusion Matrix:
+        Low  Medium  High
+Low     147       2     0
+Medium    8      14     5
+High      0       4    20
+
+------------------------------------------------------------
+
+TARGET: risk_class
+MODEL: XGBoost
+Accuracy: 0.9250
+Macro F1: 0.8364
+Priority Class Recall (High): 0.8750
+
+Classification Report:
+              precision    recall  f1-score   support
+
+         Low       0.98      0.98      0.98       149
+      Medium       0.75      0.67      0.71        27
+        High       0.78      0.88      0.82        24
+
+    accuracy                           0.93       200
+   macro avg       0.84      0.84      0.84       200
+weighted avg       0.92      0.93      0.92       200
+
+Confusion Matrix:
+        Low  Medium  High
+Low     146       3     0
+Medium    3      18     6
+High      0       3    21
+
+------------------------------------------------------------
+
+TARGET: action_required
+MODEL: Logistic Regression
+Accuracy: 0.9500
+Macro F1: 0.9500
+Priority Class Recall (Yes): 0.9314
+
+Classification Report:
+              precision    recall  f1-score   support
+
+          No       0.93      0.97      0.95        98
+         Yes       0.97      0.93      0.95       102
+
+    accuracy                           0.95       200
+   macro avg       0.95      0.95      0.95       200
+weighted avg       0.95      0.95      0.95       200
+
+Confusion Matrix:
+     No  Yes
+No   95    3
+Yes   7   95
+
+------------------------------------------------------------
+
+TARGET: action_required
+MODEL: Decision Tree
+Accuracy: 0.9000
+Macro F1: 0.9000
+Priority Class Recall (Yes): 0.8627
+
+Classification Report:
+              precision    recall  f1-score   support
+
+          No       0.87      0.94      0.90        98
+         Yes       0.94      0.86      0.90       102
+
+    accuracy                           0.90       200
+   macro avg       0.90      0.90      0.90       200
+weighted avg       0.90      0.90      0.90       200
+
+Confusion Matrix:
+     No  Yes
+No   92    6
+Yes  14   88
+
+------------------------------------------------------------
+
+TARGET: action_required
+MODEL: Random Forest
+Accuracy: 0.9400
+Macro F1: 0.9400
+Priority Class Recall (Yes): 0.9314
+
+Classification Report:
+              precision    recall  f1-score   support
+
+          No       0.93      0.95      0.94        98
+         Yes       0.95      0.93      0.94       102
+
+    accuracy                           0.94       200
+   macro avg       0.94      0.94      0.94       200
+weighted avg       0.94      0.94      0.94       200
+
+Confusion Matrix:
+     No  Yes
+No   93    5
+Yes   7   95
+
+------------------------------------------------------------
+
+TARGET: action_required
+MODEL: XGBoost
+Accuracy: 0.9450
+Macro F1: 0.9450
+Priority Class Recall (Yes): 0.9216
+
+Classification Report:
+              precision    recall  f1-score   support
+
+          No       0.92      0.97      0.95        98
+         Yes       0.97      0.92      0.94       102
+
+    accuracy                           0.94       200
+   macro avg       0.95      0.95      0.94       200
+weighted avg       0.95      0.94      0.94       200
+
+Confusion Matrix:
+     No  Yes
+No   95    3
+Yes   8   94
+
+------------------------------------------------------------
