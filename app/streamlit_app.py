@@ -1,3 +1,4 @@
+
 import sys
 from pathlib import Path
 from io import BytesIO
@@ -29,7 +30,6 @@ SRC_DIR = BASE_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-# This is the prediction function already used in the project.
 from predict_risk import predict_exam_risk
 
 
@@ -66,7 +66,6 @@ RISK_CLASSES = ["Low", "Medium", "High"]
 st.markdown(
     """
     <style>
-    /* SBI Corporate Theme & Universal Input Visibility */
     :root {
         --sbi-navy: #003366;
         --sbi-blue: #0072bc;
@@ -74,11 +73,11 @@ st.markdown(
         --sbi-card: #ffffff;
         --sbi-text: #0f172a;
     }
-    
+
     .stApp {
         background-color: var(--sbi-bg);
     }
-    
+
     .main-title {
         font-size: 2.25rem;
         font-weight: 800;
@@ -86,6 +85,7 @@ st.markdown(
         margin-bottom: 0rem;
         text-align: center;
     }
+
     .project-title {
         font-size: 0.85rem;
         font-weight: 700;
@@ -95,6 +95,7 @@ st.markdown(
         margin-bottom: 1.5rem;
         text-align: center;
     }
+
     .header-banner {
         background: linear-gradient(135deg, #002244 0%, #003366 50%, #0072bc 100%);
         border-radius: 12px;
@@ -105,12 +106,14 @@ st.markdown(
         margin-bottom: 24px;
         border: 1px solid rgba(255, 255, 255, 0.15);
     }
+
     .header-banner .main-title {
         color: #ffffff !important;
         font-size: 2.4rem;
         font-weight: 900;
         margin-bottom: 4px;
     }
+
     .header-banner .project-title {
         color: #93c5fd !important;
         font-size: 0.9rem;
@@ -118,11 +121,13 @@ st.markdown(
         letter-spacing: 1px;
         margin-bottom: 8px;
     }
+
     .header-subtitle {
         font-size: 13px;
         color: #e2e8f0;
         font-weight: 500;
     }
+
     .section-heading {
         font-size: 1.15rem;
         font-weight: 700;
@@ -132,6 +137,7 @@ st.markdown(
         border-left: 4px solid #0072bc;
         padding-left: 8px;
     }
+
     .result-card {
         background-color: #ffffff;
         border: 1px solid #cce0f0;
@@ -142,6 +148,7 @@ st.markdown(
         color: #0f172a;
         box-shadow: 0 2px 8px rgba(0, 51, 102, 0.06);
     }
+
     .result-label {
         font-size: 0.8rem;
         color: #475569;
@@ -149,33 +156,34 @@ st.markdown(
         text-transform: uppercase;
         margin-bottom: 4px;
     }
+
     .result-value {
         font-size: 1.5rem;
         font-weight: 800;
         color: #003366;
     }
-    
-    /* Guarantee all text inputs, number fields, select boxes have clean high-contrast white background & dark text */
-    input, select, textarea, div[data-baseweb="select"] div, div[data-baseweb="input"] div {
+
+    input, select, textarea, div[data-baseweb="select"] div,
+    div[data-baseweb="input"] div {
         background-color: #ffffff !important;
         color: #0f172a !important;
         -webkit-text-fill-color: #0f172a !important;
     }
+
     label p, .stMarkdown p {
         color: #0f172a !important;
         font-weight: 600 !important;
     }
-    
-    /* SBI Sidebar Styling */
+
     section[data-testid="stSidebar"] {
         background: linear-gradient(180deg, #002244 0%, #003366 100%) !important;
         color: #ffffff !important;
     }
+
     section[data-testid="stSidebar"] * {
         color: #ffffff !important;
     }
-    
-    /* Boxed Sidebar & Footer styling */
+
     .sidebar-box {
         background: rgba(255, 255, 255, 0.07);
         border: 1px solid rgba(255, 255, 255, 0.15);
@@ -183,6 +191,7 @@ st.markdown(
         padding: 14px;
         margin-bottom: 14px;
     }
+
     .footer-container {
         background-color: #002244;
         border-top: 2px solid #0072bc;
@@ -208,7 +217,7 @@ if "submitted_input" not in st.session_state:
 
 
 def clear_previous_result():
-    """Clear the previous assessment when the examination mode changes."""
+    """Clear the previous assessment when examination mode changes."""
     st.session_state.prediction_result = None
     st.session_state.submitted_input = None
 
@@ -225,10 +234,7 @@ def display_value(value):
 
 
 def score_as_percent(value):
-    """
-    Scores returned by predict_exam_risk are already percentages.
-    Do not multiply them by 100.
-    """
+    """Scores returned by predict_exam_risk are already percentages."""
     try:
         return f"{float(value):.2f}%"
     except (TypeError, ValueError):
@@ -346,7 +352,6 @@ def create_pdf_report(data, result):
     ]))
     story.append(summary_table)
 
-    # Risk class scores
     risk_scores = result.get("risk_scores") or {}
     story.append(Paragraph("2. Risk Class Scores", heading_style))
 
@@ -366,7 +371,6 @@ def create_pdf_report(data, result):
     ]))
     story.append(risk_table)
 
-    # Action class scores
     action_scores = result.get("action_scores") or {}
     story.append(Paragraph("3. Action Recommendation Scores", heading_style))
 
@@ -386,7 +390,6 @@ def create_pdf_report(data, result):
     ]))
     story.append(action_table)
 
-    # Input details
     story.append(Paragraph("4. Entered Security Information", heading_style))
     input_rows = [["Feature", "Entered Value"]]
 
@@ -409,7 +412,6 @@ def create_pdf_report(data, result):
     ]))
     story.append(input_table)
 
-    # Observations and recommendations come from the existing prediction module.
     observations = safe_list(
         result.get("observations"),
         "No additional observations were returned by the prediction module.",
@@ -469,7 +471,7 @@ with st.sidebar:
         unsafe_allow_html=True,
     )
     st.markdown("---")
-    
+
     st.markdown(
         """
         <div class="sidebar-box">
@@ -528,6 +530,8 @@ with col1:
     exam_type = st.selectbox(
         "Select Examination Type",
         EXAM_TYPES,
+        index=None,
+        placeholder="Select Examination Type",
         key="exam_type",
     )
 
@@ -535,6 +539,8 @@ with col2:
     exam_mode = st.selectbox(
         "Select Examination Mode",
         ["CBT", "Offline"],
+        index=None,
+        placeholder="Select Examination Mode",
         key="exam_mode",
         on_change=clear_previous_result,
     )
@@ -546,6 +552,7 @@ st.markdown(
     '<div class="section-heading">Security Information</div>',
     unsafe_allow_html=True,
 )
+
 st.caption(
     "Enter the available security information for the selected examination mode."
 )
@@ -558,122 +565,177 @@ input_data = {
 with st.form("exam_security_form", clear_on_submit=False):
 
     st.subheader("Common Examination Information")
+
     total_candidates = st.number_input(
         "Total Candidates",
         min_value=1,
-        value=1000,
+        value=None,
         step=1,
+        placeholder="Enter total candidates",
     )
-    input_data["total_candidates"] = int(total_candidates)
+    input_data["total_candidates"] = total_candidates
 
     if exam_mode == "CBT":
         st.subheader("CBT Security Details")
         left, right = st.columns(2)
 
         with left:
-            input_data["total_login_attempts"] = int(st.number_input(
-                "Total Login Attempts", min_value=0, value=1000, step=1
-            ))
-            input_data["failed_login_attempts"] = int(st.number_input(
-                "Failed Login Attempts", min_value=0, value=0, step=1
-            ))
-            input_data["unauthorized_login_attempts"] = int(st.number_input(
-                "Unauthorized Login Attempts", min_value=0, value=0, step=1
-            ))
-            input_data["cctv_monitoring_available"] = st.selectbox(
-                "CCTV Monitoring Available?", ["Yes", "No"]
+            input_data["total_login_attempts"] = st.number_input(
+                "Total Login Attempts",
+                min_value=0, value=None, step=1,
+                placeholder="Enter total login attempts"
             )
-            input_data["login_outside_permitted_hours"] = int(st.number_input(
+            input_data["failed_login_attempts"] = st.number_input(
+                "Failed Login Attempts",
+                min_value=0, value=None, step=1,
+                placeholder="Enter failed login attempts"
+            )
+            input_data["unauthorized_login_attempts"] = st.number_input(
+                "Unauthorized Login Attempts",
+                min_value=0, value=None, step=1,
+                placeholder="Enter unauthorized login attempts"
+            )
+            input_data["cctv_monitoring_available"] = st.selectbox(
+                "CCTV Monitoring Available?",
+                ["Yes", "No"],
+                index=None,
+                placeholder="Select Yes or No"
+            )
+            input_data["login_outside_permitted_hours"] = st.number_input(
                 "Login Activities Outside Permitted Hours",
-                min_value=0, value=0, step=1
-            ))
-            input_data["unusual_database_queries"] = int(st.number_input(
-                "Unusual Database Queries", min_value=0, value=0, step=1
-            ))
+                min_value=0, value=None, step=1,
+                placeholder="Enter number of activities"
+            )
+            input_data["unusual_database_queries"] = st.number_input(
+                "Unusual Database Queries",
+                min_value=0, value=None, step=1,
+                placeholder="Enter unusual database queries"
+            )
 
         with right:
-            input_data["unauthorized_question_paper_downloads"] = int(
-                st.number_input(
-                    "Unauthorized Question Paper Downloads",
-                    min_value=0, value=0, step=1
-                )
+            input_data["unauthorized_question_paper_downloads"] = st.number_input(
+                "Unauthorized Question Paper Downloads",
+                min_value=0, value=None, step=1,
+                placeholder="Enter number of downloads"
             )
-            input_data["previous_security_incidents"] = int(st.number_input(
-                "Previous Security Incidents", min_value=0, value=0, step=1
-            ))
+            input_data["previous_security_incidents"] = st.number_input(
+                "Previous Security Incidents",
+                min_value=0, value=None, step=1,
+                placeholder="Enter previous incidents"
+            )
             input_data["server_working_properly"] = st.selectbox(
-                "Server Working Properly?", ["Yes", "No"]
+                "Server Working Properly?",
+                ["Yes", "No"],
+                index=None,
+                placeholder="Select Yes or No"
             )
-            input_data["unauthorized_admin_access_attempts"] = int(
-                st.number_input(
-                    "Unauthorized Admin Access Attempts",
-                    min_value=0, value=0, step=1
-                )
+            input_data["unauthorized_admin_access_attempts"] = st.number_input(
+                "Unauthorized Admin Access Attempts",
+                min_value=0, value=None, step=1,
+                placeholder="Enter unauthorized admin attempts"
             )
             input_data["question_paper_encryption_enabled"] = st.selectbox(
-                "Question Paper Encryption Enabled?", ["Yes", "No"]
+                "Question Paper Encryption Enabled?",
+                ["Yes", "No"],
+                index=None,
+                placeholder="Select Yes or No"
             )
-            input_data["security_alerts_generated"] = int(st.number_input(
-                "Security Alerts Generated", min_value=0, value=0, step=1
-            ))
+            input_data["security_alerts_generated"] = st.number_input(
+                "Security Alerts Generated",
+                min_value=0, value=None, step=1,
+                placeholder="Enter number of alerts"
+            )
 
-    else:
+    elif exam_mode == "Offline":
         st.subheader("Offline Examination Security Details")
         left, right = st.columns(2)
 
         with left:
-            input_data["number_of_printing_locations"] = int(
-                st.number_input(
-                    "Number of Printing Locations",
-                    min_value=0, value=1, step=1
-                )
+            input_data["number_of_printing_locations"] = st.number_input(
+                "Number of Printing Locations",
+                min_value=0, value=None, step=1,
+                placeholder="Enter number of printing locations"
             )
             input_data["printing_press_authorized"] = st.selectbox(
-                "Printing Press Authorized?", ["Yes", "No"]
+                "Printing Press Authorized?",
+                ["Yes", "No"],
+                index=None,
+                placeholder="Select Yes or No"
             )
-            input_data["total_papers_printed"] = int(st.number_input(
-                "Total Papers Printed", min_value=0, value=1000, step=1
-            ))
+            input_data["total_papers_printed"] = st.number_input(
+                "Total Papers Printed",
+                min_value=0, value=None, step=1,
+                placeholder="Enter total papers printed"
+            )
             input_data["cctv_monitoring_storage"] = st.selectbox(
-                "CCTV Monitoring at Paper Storage?", ["Yes", "No"]
+                "CCTV Monitoring at Paper Storage?",
+                ["Yes", "No"],
+                index=None,
+                placeholder="Select Yes or No"
             )
             input_data["transportation_authorized"] = st.selectbox(
-                "Transportation Authorized?", ["Yes", "No"]
+                "Transportation Authorized?",
+                ["Yes", "No"],
+                index=None,
+                placeholder="Select Yes or No"
             )
             input_data["paper_opening_on_time"] = st.selectbox(
-                "Paper Packet Opened on Time?", ["Yes", "No"]
+                "Paper Packet Opened on Time?",
+                ["Yes", "No"],
+                index=None,
+                placeholder="Select Yes or No"
             )
-            input_data["total_packets_received"] = int(st.number_input(
+            input_data["total_packets_received"] = st.number_input(
                 "Total Packets Received at Centre",
-                min_value=0, value=100, step=1
-            ))
+                min_value=0, value=None, step=1,
+                placeholder="Enter total packets received"
+            )
 
         with right:
-            input_data["missing_packets"] = int(st.number_input(
-                "Missing Packets", min_value=0, value=0, step=1
-            ))
+            input_data["missing_packets"] = st.number_input(
+                "Missing Packets",
+                min_value=0, value=None, step=1,
+                placeholder="Enter missing packets"
+            )
             input_data["seal_tampering_status"] = st.selectbox(
-                "Was Seal Tampering Detected?", ["No", "Yes"]
+                "Was Seal Tampering Detected?",
+                ["No", "Yes"],
+                index=None,
+                placeholder="Select No or Yes"
             )
             input_data["cctv_monitoring_exam_hall"] = st.selectbox(
-                "CCTV Monitoring in Examination Hall?", ["Yes", "No"]
+                "CCTV Monitoring in Examination Hall?",
+                ["Yes", "No"],
+                index=None,
+                placeholder="Select Yes or No"
             )
-            input_data["number_of_invigilators"] = int(st.number_input(
-                "Number of Invigilators", min_value=0, value=10, step=1
-            ))
+            input_data["number_of_invigilators"] = st.number_input(
+                "Number of Invigilators",
+                min_value=0, value=None, step=1,
+                placeholder="Enter number of invigilators"
+            )
             input_data["chain_of_custody_maintained"] = st.selectbox(
-                "Chain of Custody Maintained?", ["Yes", "No"]
+                "Chain of Custody Maintained?",
+                ["Yes", "No"],
+                index=None,
+                placeholder="Select Yes or No"
             )
-            input_data["total_papers_dispatched"] = int(st.number_input(
+            input_data["total_papers_dispatched"] = st.number_input(
                 "Total Papers Dispatched to Centre",
-                min_value=0, value=1000, step=1
-            ))
-            input_data["total_papers_received"] = int(st.number_input(
+                min_value=0, value=None, step=1,
+                placeholder="Enter total papers dispatched"
+            )
+            input_data["total_papers_received"] = st.number_input(
                 "Total Papers Received at Centre",
-                min_value=0, value=1000, step=1
-            ))
+                min_value=0, value=None, step=1,
+                placeholder="Enter total papers received"
+            )
+
+    else:
+        st.info("Please select an examination mode to view its security information fields.")
 
     st.markdown("---")
+
     submitted = st.form_submit_button(
         "🔍 Assess Examination Security Risk",
         use_container_width=True,
@@ -686,38 +748,96 @@ if submitted:
     try:
         validation_errors = []
 
+        if exam_type is None:
+            validation_errors.append("Please select an examination type.")
+
+        if exam_mode is None:
+            validation_errors.append("Please select an examination mode.")
+
+        required_fields = ["total_candidates"]
+
         if exam_mode == "CBT":
-            if input_data["failed_login_attempts"] > input_data["total_login_attempts"]:
+            required_fields += [
+                "total_login_attempts",
+                "failed_login_attempts",
+                "unauthorized_login_attempts",
+                "cctv_monitoring_available",
+                "login_outside_permitted_hours",
+                "unusual_database_queries",
+                "unauthorized_question_paper_downloads",
+                "previous_security_incidents",
+                "server_working_properly",
+                "unauthorized_admin_access_attempts",
+                "question_paper_encryption_enabled",
+                "security_alerts_generated",
+            ]
+
+        elif exam_mode == "Offline":
+            required_fields += [
+                "number_of_printing_locations",
+                "printing_press_authorized",
+                "total_papers_printed",
+                "cctv_monitoring_storage",
+                "transportation_authorized",
+                "paper_opening_on_time",
+                "total_packets_received",
+                "missing_packets",
+                "seal_tampering_status",
+                "cctv_monitoring_exam_hall",
+                "number_of_invigilators",
+                "chain_of_custody_maintained",
+                "total_papers_dispatched",
+                "total_papers_received",
+            ]
+
+        for field in required_fields:
+            if input_data.get(field) is None:
                 validation_errors.append(
-                    "Failed login attempts cannot exceed total login attempts."
-                )
-            if input_data["unauthorized_login_attempts"] > input_data["total_login_attempts"]:
-                validation_errors.append(
-                    "Unauthorized login attempts cannot exceed total login attempts."
-                )
-        else:
-            if input_data["missing_packets"] > input_data["total_packets_received"]:
-                validation_errors.append(
-                    "Missing packets cannot exceed total packets received."
-                )
-            if input_data["total_papers_received"] > input_data["total_papers_dispatched"]:
-                validation_errors.append(
-                    "Total papers received cannot exceed total papers dispatched."
-                )
-            if input_data["total_papers_dispatched"] > input_data["total_papers_printed"]:
-                validation_errors.append(
-                    "Total papers dispatched cannot exceed total papers printed."
+                    f"Please enter: {field.replace('_', ' ').title()}."
                 )
 
         if validation_errors:
             for message in validation_errors:
                 st.error(message)
-        else:
-            with st.spinner("Assessing examination security indicators..."):
-                prediction = predict_exam_risk(input_data)
 
-            st.session_state.prediction_result = prediction
-            st.session_state.submitted_input = input_data.copy()
+        else:
+            if exam_mode == "CBT":
+                if input_data["failed_login_attempts"] > input_data["total_login_attempts"]:
+                    validation_errors.append(
+                        "Failed login attempts cannot exceed total login attempts."
+                    )
+
+                if input_data["unauthorized_login_attempts"] > input_data["total_login_attempts"]:
+                    validation_errors.append(
+                        "Unauthorized login attempts cannot exceed total login attempts."
+                    )
+
+            elif exam_mode == "Offline":
+                if input_data["missing_packets"] > input_data["total_packets_received"]:
+                    validation_errors.append(
+                        "Missing packets cannot exceed total packets received."
+                    )
+
+                if input_data["total_papers_received"] > input_data["total_papers_dispatched"]:
+                    validation_errors.append(
+                        "Total papers received cannot exceed total papers dispatched."
+                    )
+
+                if input_data["total_papers_dispatched"] > input_data["total_papers_printed"]:
+                    validation_errors.append(
+                        "Total papers dispatched cannot exceed total papers printed."
+                    )
+
+            if validation_errors:
+                for message in validation_errors:
+                    st.error(message)
+
+            else:
+                with st.spinner("Assessing examination security indicators..."):
+                    prediction = predict_exam_risk(input_data)
+
+                st.session_state.prediction_result = prediction
+                st.session_state.submitted_input = input_data.copy()
 
     except Exception as error:
         st.session_state.prediction_result = None
@@ -756,7 +876,6 @@ if st.session_state.prediction_result is not None:
         unsafe_allow_html=True,
     )
 
-    # Risk result
     color = risk_color(risk)
     st.markdown(
         f"""
@@ -783,7 +902,6 @@ if st.session_state.prediction_result is not None:
         unsafe_allow_html=True,
     )
 
-    # Action result
     action_color = "#ef4444" if str(action_required).lower() == "yes" else "#10b981"
     action_columns = st.columns(2)
 
@@ -817,7 +935,6 @@ if st.session_state.prediction_result is not None:
             unsafe_allow_html=True,
         )
 
-    # Risk score cards
     st.markdown(
         '<div class="section-heading">Risk Class Scores</div>',
         unsafe_allow_html=True,
@@ -839,7 +956,6 @@ if st.session_state.prediction_result is not None:
                 unsafe_allow_html=True,
             )
 
-    # Action scores
     st.markdown(
         '<div class="section-heading">Action Recommendation Scores</div>',
         unsafe_allow_html=True,
@@ -861,7 +977,6 @@ if st.session_state.prediction_result is not None:
                 unsafe_allow_html=True,
             )
 
-    # Examination summary
     st.markdown(
         '<div class="section-heading">Examination Summary</div>',
         unsafe_allow_html=True,
@@ -874,7 +989,6 @@ if st.session_state.prediction_result is not None:
         f'{int(data.get("total_candidates", 0)):,}',
     )
 
-    # Observations
     st.markdown(
         '<div class="section-heading">Security Observations</div>',
         unsafe_allow_html=True,
@@ -882,7 +996,6 @@ if st.session_state.prediction_result is not None:
     for observation in observations:
         st.warning(observation)
 
-    # Recommendations
     st.markdown(
         '<div class="section-heading">Security Recommendations</div>',
         unsafe_allow_html=True,
@@ -890,7 +1003,6 @@ if st.session_state.prediction_result is not None:
     for recommendation in recommendations:
         st.info(recommendation)
 
-    # Full input details
     with st.expander("View Complete Examination Input Details"):
         details = pd.DataFrame(
             [
@@ -901,11 +1013,11 @@ if st.session_state.prediction_result is not None:
         )
         st.dataframe(details, use_container_width=True, hide_index=True)
 
-    # PDF download
     st.markdown(
         '<div class="section-heading">Download Assessment Report</div>',
         unsafe_allow_html=True,
     )
+
     try:
         pdf_bytes = create_pdf_report(data, result)
         st.download_button(
@@ -934,7 +1046,7 @@ st.markdown(
         <div style="font-size: 15px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 4px;">{PROJECT_NAME} | {PROJECT_TITLE}</div>
         <div style="font-size: 13px; color: #cbd5e1; margin-bottom: 8px;">Designed & Developed by <b>{DEVELOPER_NAME}</b></div>
         <div style="font-size: 12px;">
-            <a href="{LINKEDIN_URL}" target="_blank" style="color: #60a5fa; text-decoration: none; font-weight: 700;">🔗 Connect on LinkedIn</a> | 
+            <a href="{LINKEDIN_URL}" target="_blank" style="color: #60a5fa; text-decoration: none; font-weight: 700;">🔗 Connect on LinkedIn</a> |
             <span style="color: #94a3b8;">Academic Prototype Security System</span>
         </div>
     </div>
